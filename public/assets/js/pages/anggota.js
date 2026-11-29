@@ -13,7 +13,6 @@ CrudPage.init({
         { field: 'PlafondDescription', label: 'Plafond' },
         { field: 'Amount', label: 'Amount', format: 'currency', className: 'text-end' },
         { field: 'isValid', label: 'Valid', format: 'boolean', badge: { Ya: 'success', Tidak: 'warning' } },
-        { field: 'ModifiedDate', label: 'Diperbarui', format: 'date' },
     ],
     fields: [
         { name: 'AnggotaID', label: 'ID Anggota', required: true, maxLength: 20 },
