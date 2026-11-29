@@ -9,6 +9,56 @@ Status pengerjaan: database, backend API, dan frontend selesai.
 ## Struktur
 
 - `database/` berisi script SQL: schema, index, view, stored procedure, dan data contoh.
+- `app/Core/` berisi router, request, response, validator, dan koneksi database.
+- `app/Models/` berisi satu model per tabel. Setiap model memanggil stored procedure miliknya sendiri.
+- `app/Controllers/Api/` berisi satu controller per tabel dgn lima aksi: daftar, detail, tambah, ubah, hapus.
+- `app/Controllers/PageController.php` dan `app/Views/` menyajikan halaman HTML dgn satu layout bersama.
+- `public/` berisi front controller `index.php` serta file JavaScript dan CSS.
+
+## Penyesuaian Tipe Kolom
+
+Tidak ada tipe kolom yg diubah. Setiap pasangan foreign key sudah memakai tipe dan panjang yang sama dgn kolom yang dirujuk:
+
+| Foreign key | Kolom anak | Kolom induk | Tipe |
+|---|---|---|---|
+| `FK_Karyawan_Branch` | `Karyawan.BranchID` | `Branch.BranchID` | `varchar(10)` |
+| `FK_Karyawan_Departments` | `Karyawan.Dept_ID` | `Departments.dept_id` | `nchar(16)` |
+| `FK_Karyawan_TblOffice` | `Karyawan.OfficeID` | `TblOffice.OfficeID` | `nchar(8)` |
+| `FK_Karyawan_TblPosition` | `Karyawan.PositionID` | `TblPosition.PositionID` | `nchar(16)` |
+| `FK_DetailKaryawan_Karyawan` | `DetailKaryawan.KaryawanID` | `Karyawan.KaryawanID` | `varchar(10)` |
+| `FK_DetailKaryawan_TblMaritalStatus` | `DetailKaryawan.MaritalStatus` | `TblMaritalStatus.MaritalStatusID` | `varchar(10)` |
+| `FK_DetailKaryawan_TblGenderType` | `DetailKaryawan.Gender` | `TblGenderType.GenderTypeID` | `varchar(10)` |
+| `FK_Anggota_Branch` | `Anggota.BranchID` | `Branch.BranchID` | `varchar(10)` |
+| `FK_Anggota_Karyawan` | `Anggota.KaryawanID` | `Karyawan.KaryawanID` | `varchar(10)` |
+| `FK_Anggota_TblPlafond` | `Anggota.Plafond` | `TblPlafond.PlafondID` | `nchar(16)` |
+| `FK_Departments_Departments` | `Departments.dept_parentid` | `Departments.dept_id` | `nchar(16)` |
+
+Penyesuaian lain di luar tipe data:
+
+- Kolom primary key dan foreign key di `Karyawan` dan `Anggota` dibuat `NOT NULL`. Kolom yang boleh kosong hanya `Branch.BranchAddress`, `Departments.dept_parentid` (utk departemen paling atas), dan kolom `DetailKaryawan` selain `KaryawanID`, `FirstName`, dan `ModifiedDate`.
+- `EmailAddress` dibuat nullable. Keunikanya dijaga oleh unique filtered index `UX_DetailKaryawan_EmailAddress` di `02_index.sql`, karena unique constraint biasa hanya mengizinkan satu baris bernilai `NULL`.
+- Ada tiga CHECK constraint: `CK_TblPlafond_Amount` (Amount tdk boleh negatif), `CK_DetailKaryawan_EmailAddress` (format email dasar), dan `CK_Departments_dept_parentid` (departemen tidak boleh menjadi induk dirinya sendiri).
+- Sesuai soal, `Karyawan` dan `Departments` tidak punya kolom `ModifiedDate`. Karena itu `usp_Karyawan_Update` memperbarui `ModifiedDate` di `DetailKaryawan`.
+
+## Endpoint API
+
+Pola yg sama berlaku utk setiap tabel. Hanya method GET dan POST yang dipakai.
+
+| Method | URL | Fungsi |
+|---|---|---|
+| GET | `/api/{tabel}?search=&page=&size=` | Daftar data |
+| GET | `/api/{tabel}/{id}` | Detail satu data |
+| POST | `/api/{tabel}/add` | Tambah data |
+| POST | `/api/{tabel}/update/{id}` | Ubah data |
+| POST | `/api/{tabel}/delete/{id}` | Hapus data |
+
+Nilai `{tabel}`: `karyawan`, `detail-karyawan`, `anggota`, `branch`, `departments`, `office`, `position`, `plafond`, `gender-type`, `marital-status`.
+
+- `GET /api/karyawan` menerima filter tambahan `branch` dan `active` (`1` atau `0`), lalu memanggil `usp_Karyawan_GetPaged`. Ukuran halaman default 10 dan maksimal 100.
+- `POST /api/karyawan/add` dan `/update/{id}` menyimpan `Karyawan` dan `DetailKaryawan` sekaligus lewat `usp_Karyawan_Save`.
+- `POST /api/anggota/delete/{id}` melakukan soft delete (`void = 1`).
+- Endpoint tambahan: `GET /api/departments/tree?root=` utk hierarki departemen dan `GET /api/anggota/laporan?branch=` untuk laporan plafond per cabang.
+- Body request bisa berupa JSON atau form. Semua respons berformat `{ "status": true/false, "message": "...", "data": ... }`.
 
 ## Kebutuhan
 
