@@ -262,7 +262,13 @@ const CrudPage = (() => {
 
         bindEvents() {
             this.dom.search.addEventListener('input', debounce(() => {
-                this.state.search = this.dom.search.value.trim();
+                const term = this.dom.search.value.trim();
+
+                if (term === this.state.search) {
+                    return;
+                }
+
+                this.state.search = term;
                 this.state.page = 1;
                 this.load();
             }, DEBOUNCE_MS));
