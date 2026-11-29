@@ -82,9 +82,9 @@ SELECT
     'KRY' + RIGHT('000000' + CAST(a.n AS varchar(6)), 6),
     'BR' + RIGHT('000' + CAST((a.n % 10) + 1 AS varchar(3)), 3),
     CASE WHEN a.n % 7 = 0 THEN 0 ELSE 1 END,
-    CHOOSE((a.n % 8) + 1, N'DEP010', N'DEP011', N'DEP020', N'DEP021', N'DEP030', N'DEP040', N'DEP041', N'DEP042'),
-    CHOOSE((a.n % 4) + 1, N'OFC01', N'OFC02', N'OFC03', N'OFC04'),
-    CHOOSE((a.n % 20) + 1, N'POS002', N'POS003', N'POS003', N'POS004', N'POS004', N'POS004', N'POS004', N'POS004',
+    CHOOSE(((a.n / 10) % 8) + 1, N'DEP010', N'DEP011', N'DEP020', N'DEP021', N'DEP030', N'DEP040', N'DEP041', N'DEP042'),
+    CHOOSE(((a.n / 10) % 4) + 1, N'OFC01', N'OFC02', N'OFC03', N'OFC04'),
+    CHOOSE(((a.n / 10) % 20) + 1, N'POS002', N'POS003', N'POS003', N'POS004', N'POS004', N'POS004', N'POS004', N'POS004',
                            N'POS004', N'POS004', N'POS004', N'POS005', N'POS005', N'POS005', N'POS005', N'POS004',
                            N'POS004', N'POS004', N'POS003', N'POS005')
 FROM #Angka a
@@ -94,7 +94,7 @@ INSERT INTO dbo.DetailKaryawan
     (KaryawanID, FirstName, MiddleName, LastName, EmailAddress, Phone, BirthDate, BirthPlace, MaritalStatus, Gender, Other, HP)
 SELECT
     'KRY' + RIGHT('000000' + CAST(a.n AS varchar(6)), 6),
-    CHOOSE((a.n % 10) + 1, 'Budi', 'Siti', 'Agus', 'Dewi', 'Andi', 'Rina', 'Joko', 'Sri', 'Rizky', 'Putri'),
+    CHOOSE(((a.n / 10) % 10) + 1, 'Budi', 'Siti', 'Agus', 'Dewi', 'Andi', 'Rina', 'Joko', 'Sri', 'Rizky', 'Putri'),
     CASE WHEN a.n % 3 = 0 THEN NULL ELSE CHOOSE((a.n % 5) + 1, 'Adi', 'Nur', 'Eka', 'Dwi', 'Tri') END,
     CHOOSE((a.n % 7) + 1, 'Santoso', 'Wijaya', 'Pratama', 'Lestari', 'Hidayat', 'Saputra', 'Kurniawan'),
     'kry' + RIGHT('000000' + CAST(a.n AS varchar(6)), 6) + '@contoh.co.id',
@@ -113,9 +113,9 @@ SELECT
     'AGT' + RIGHT('000000' + CAST(a.n AS varchar(6)), 6),
     k.BranchID,
     k.KaryawanID,
-    CHOOSE((a.n % 4) + 1, N'PLF001', N'PLF002', N'PLF003', N'PLF004'),
-    CASE WHEN a.n % 10 = 0 THEN 0 ELSE 1 END,
-    CASE WHEN a.n % 25 = 0 THEN 1 ELSE 0 END
+    CHOOSE(((a.n / 10) % 4) + 1, N'PLF001', N'PLF002', N'PLF003', N'PLF004'),
+    CASE WHEN a.n % 9 = 0 THEN 0 ELSE 1 END,
+    CASE WHEN a.n % 23 = 0 THEN 1 ELSE 0 END
 FROM #Angka a
 INNER JOIN dbo.Karyawan k ON k.KaryawanID = 'KRY' + RIGHT('000000' + CAST(a.n AS varchar(6)), 6)
 WHERE a.n <= 3000
