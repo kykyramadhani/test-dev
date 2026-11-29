@@ -60,6 +60,12 @@ Nilai `{tabel}`: `karyawan`, `detail-karyawan`, `anggota`, `branch`, `department
 - Endpoint tambahan: `GET /api/departments/tree?root=` utk hierarki departemen dan `GET /api/anggota/laporan?branch=` untuk laporan plafond per cabang.
 - Body request bisa berupa JSON atau form. Semua respons berformat `{ "status": true/false, "message": "...", "data": ... }`.
 
+## Execution Plan
+
+Query uji di `database/uji_execution_plan.sql` memakai Index Seek pada `IX_Karyawan_Isactive_BranchID`, bukan Table Scan.
+
+![Execution plan query uji](database/execution_plan.png)
+
 ## Kebutuhan
 
 - PHP 8.x dengan extension `pdo_sqlsrv`
