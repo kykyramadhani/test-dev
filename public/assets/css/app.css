@@ -1,0 +1,27 @@
+body {
+    background-color: #f5f6f8;
+}
+
+#app .table-responsive {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+#app .table {
+    margin-bottom: 0;
+}
+
+#app .table thead th {
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: #495057;
+}
+
+#searchInput {
+    min-width: 12rem;
+}
+
+.toast-container {
+    z-index: 1100;
+}
