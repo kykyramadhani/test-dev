@@ -1,0 +1,48 @@
+* 572fe3d docs: show execution plan screenshot in readme
+* 0677e8d docs: add execution plan screenshot showing index seek
+* 88d39fc docs: add folder structure, column types and api endpoints to readme
+* 8d5411c docs: add answers to git questions in readme
+*   dacf5ef merge: feature/frontend into main
+|\  
+| * 52a5b12 feat(web): focus search input with slash key shortcut
+|/  
+* e245a0a fix(web): skip reload when search term is unchanged
+* 51f3b9d revert: show updated date column in anggota table
+* 98fa227 feat(web): show updated date column in anggota table
+* 3ee77b4 docs: add installation steps to readme
+* 3c2381b chore: stop tracking env file
+* b0aa9fa chore: add env config for local database
+*   6e69000 merge: feature/frontend into main
+|\  
+| * cb78908 docs: update readme status for frontend
+| * 1e47c56 style(web): add base stylesheet for master data pages
+| * 5d8a232 feat(web): add page configs for all master data tables
+| * da5b0c0 feat(web): add generic crud page with table, form validation and delete confirmation
+| * 9c64aa8 feat(web): add shared api helper for fetch requests
+* |   0780cc4 merge: feature/backend into main
+|\ \  
+| |/  
+|/|   
+| * 1d7bd73 docs: update readme status for backend
+| *   b93f49e merge: main into feature/backend
+| |\  
+| |/  
+|/|   
+* | d916e50 docs: add initial readme with project status
+| * eba4754 feat(web): add shared layout and page controller for master data menu
+| * 2c5600c feat(api): add resource controllers and api routes for all tables
+| * c5ae161 feat(api): add models calling stored procedures for all tables
+| * a7203b1 feat(api): add core router, request, response, validator and database layer
+| * 5949b9f chore: add env example for database connection
+|/  
+*   79e0b7f merge: feature/database into main
+|\  
+| * 6af7b6f feat(db): add crud and special stored procedures for all tables
+| * 4c2ead2 fix(db): decorrelate sample data so every branch has varied valid anggota
+| * 4d44b9b feat(db): add views for karyawan detail, anggota plafond and active count per branch
+| * d4710eb fix(db): spread active karyawan evenly across all branches in sample data
+| * b8aa8c9 feat(db): add sample data with 10k karyawan and index seek test query
+| * 788ccd5 feat(db): add indexes for karyawan, detail karyawan and anggota
+| * b5be6b4 feat(db): add schema for 10 tables with pk, fk and constraints
+|/  
+* b9113b0 chore: add gitignore for env, vendor and node_modules
