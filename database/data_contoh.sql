@@ -81,7 +81,7 @@ INSERT INTO dbo.Karyawan (KaryawanID, BranchID, Isactive, Dept_ID, OfficeID, Pos
 SELECT
     'KRY' + RIGHT('000000' + CAST(a.n AS varchar(6)), 6),
     'BR' + RIGHT('000' + CAST((a.n % 10) + 1 AS varchar(3)), 3),
-    CASE WHEN a.n % 5 = 0 THEN 0 ELSE 1 END,
+    CASE WHEN a.n % 7 = 0 THEN 0 ELSE 1 END,
     CHOOSE((a.n % 8) + 1, N'DEP010', N'DEP011', N'DEP020', N'DEP021', N'DEP030', N'DEP040', N'DEP041', N'DEP042'),
     CHOOSE((a.n % 4) + 1, N'OFC01', N'OFC02', N'OFC03', N'OFC04'),
     CHOOSE((a.n % 20) + 1, N'POS002', N'POS003', N'POS003', N'POS004', N'POS004', N'POS004', N'POS004', N'POS004',
