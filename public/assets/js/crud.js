@@ -253,6 +253,8 @@ const CrudPage = (() => {
         }
 
         start() {
+            this.dom.search.placeholder = 'Cari... (tekan / untuk fokus)';
+            this.dom.search.setAttribute('aria-keyshortcuts', '/');
             this.renderHead();
             this.buildFilters();
             this.buildForm();
@@ -272,6 +274,17 @@ const CrudPage = (() => {
                 this.state.page = 1;
                 this.load();
             }, DEBOUNCE_MS));
+
+            document.addEventListener('keydown', (event) => {
+                const target = event.target;
+                const isTyping = target instanceof HTMLElement
+                    && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+
+                if (event.key === '/' && !isTyping && !document.querySelector('.modal.show')) {
+                    event.preventDefault();
+                    this.dom.search.focus();
+                }
+            });
 
             this.dom.addButton.addEventListener('click', () => this.openForm(null));
 
