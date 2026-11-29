@@ -10,8 +10,6 @@ use Throwable;
 
 final class DatabaseException extends RuntimeException
 {
-    private const NOT_FOUND = 50003;
-
     private int $status;
 
     public function __construct(string $message, int $status, int $code = 0, ?Throwable $previous = null)
@@ -26,9 +24,7 @@ final class DatabaseException extends RuntimeException
         $rawMessage = (string) ($exception->errorInfo[2] ?? $exception->getMessage());
 
         if ($errorNumber >= 50000 && $errorNumber < 60000) {
-            $status = $errorNumber === self::NOT_FOUND ? 404 : 409;
-
-            return new self(self::clean($rawMessage), $status, $errorNumber, $exception);
+            return new self(self::clean($rawMessage), 409, $errorNumber, $exception);
         }
 
         return match ($errorNumber) {
